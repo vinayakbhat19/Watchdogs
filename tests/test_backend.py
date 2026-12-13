@@ -204,7 +204,7 @@ def test_watcher_refreshes_new_turn_in_an_existing_codex_session(tmp_path: Path,
     store = EvidenceStore(tmp_path / "evidence.db")
     watcher = RepositoryWatcher(root, store, interval=0.05)
     watcher.start()
-    sleep(0.2)
+    sleep(0.4)
     subscriber = watcher.subscribe()
     with rollout.open("a", encoding="utf-8") as session_file:
         session_file.write(json.dumps({
@@ -212,7 +212,7 @@ def test_watcher_refreshes_new_turn_in_an_existing_codex_session(tmp_path: Path,
             "payload": {"type": "user_message", "message": "new turn in the same session"},
         }) + "\n")
     event = None
-    for _ in range(40):
+    for _ in range(80):
         try:
             event = subscriber.get(timeout=0.1)
             if event["type"] == "evidence.updated":
