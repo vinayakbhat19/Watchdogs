@@ -30,11 +30,13 @@ These timings exclude Git/agent history, model inference, full graph rendering, 
 - [x] Targeted security regressions and npm audit (0 reported vulnerabilities in prior run).
 - [ ] Browser interactions and visual checks: browser helper could not launch.
 - [ ] Fresh dependency resolution and clean online installation: environment cache/network blocked.
-- [ ] Python dependency audit: pip-audit unavailable; CI job prepared.
-- [ ] Windows/Linux clean CI runs and actual local runtime startup.
+- [x] Python dependency audit: pip-audit passed in GitHub Actions.
+- [x] Windows, Linux and macOS CI: Python 3.11/3.12, frontend build, tests, wheel installation and CLI smoke checks passed.
+- [ ] Interactive local runtime and browser checks on Windows/Linux.
 - [ ] Real cloud-provider credentials and quota/error tests beyond mocks.
 - [ ] Independent penetration test, realistic large-repo UI profiling, broader language parser validation.
-- [ ] Owner-selected project license and maintainer reporting contact.
+- [x] Owner-selected MIT project license.
+- [ ] Verify maintainer security reporting contact.
 - [ ] Public Git repository history/staging audit and publishing approval.
 
-The GitHub Actions workflow is prepared but has not run on GitHub. The package is **not published on PyPI**. Do not describe this as a fully audited, production-ready or universally accurate system.
+The [GitHub Actions release checks](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49113622644) passed all seven jobs, including npm audit and pip-audit, for commit `f4491e4`. This confirms the tested CI matrix, not an independent security audit. The package is **not published on PyPI**. Do not describe this as a fully audited, production-ready or universally accurate system.
