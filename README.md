@@ -66,7 +66,7 @@ python -m pip install .
 wd watch "C:\path\to\your\project"
 ```
 
-Full cross-platform CI validation remains in progress.
+GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12. Interactive runtime and browser testing across platforms is still in progress.
 
 </details>
 
