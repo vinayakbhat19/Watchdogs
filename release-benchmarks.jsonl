@@ -1,0 +1,8 @@
+{"files": 1, "symbols": 4, "edges": 47, "components": 1, "assigned": 1, "unassigned": 0, "scan_seconds": 0.003, "resolved_call_sites": 20, "label": "repository-1", "total_seconds": 0.006}
+{"files": 55, "symbols": 167, "edges": 1308, "components": 6, "assigned": 55, "unassigned": 0, "scan_seconds": 0.019, "resolved_call_sites": 186, "label": "repository-2", "total_seconds": 0.073}
+{"files": 29, "symbols": 38, "edges": 281, "components": 4, "assigned": 29, "unassigned": 0, "scan_seconds": 0.011, "resolved_call_sites": 22, "label": "repository-3", "total_seconds": 0.025}
+{"files": 279, "symbols": 86, "edges": 8542, "components": 9, "assigned": 279, "unassigned": 0, "scan_seconds": 0.152, "resolved_call_sites": 1335, "label": "repository-4", "total_seconds": 0.314}
+{"files": 29, "symbols": 4, "edges": 1408, "components": 4, "assigned": 29, "unassigned": 0, "scan_seconds": 0.027, "resolved_call_sites": 0, "label": "repository-5", "total_seconds": 0.052}
+{"files": 100, "symbols": 100, "edges": 100, "components": 20, "assigned": 100, "unassigned": 0, "scan_seconds": 0.004, "label": "synthetic-100", "total_seconds": 0.004}
+{"files": 1000, "symbols": 1000, "edges": 1000, "components": 20, "assigned": 1000, "unassigned": 0, "scan_seconds": 0.039, "label": "synthetic-1000", "total_seconds": 0.039}
+{"files": 10000, "symbols": 10000, "edges": 10000, "components": 20, "assigned": 10000, "unassigned": 0, "scan_seconds": 0.408, "label": "synthetic-10000", "total_seconds": 0.408}

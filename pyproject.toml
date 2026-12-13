@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watchdog-local"
+version = "3.0.0"
+description = "Local-first evidence engine for AI-built repositories"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "typer>=0.15",
+  "uvicorn>=0.34",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.28", "pytest>=8.3"]
+
+[project.scripts]
+wd = "watchdog_local.cli:app"
+
+[tool.setuptools]
+packages = ["watchdog_local"]
+package-dir = {watchdog_local = "watchdog"}
+
+[tool.setuptools.package-data]
+watchdog_local = ["ui/index.html", "ui/assets/*", "ui/fonts/*", "ui/THIRD_PARTY_NOTICES.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

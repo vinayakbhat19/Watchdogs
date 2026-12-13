@@ -1,0 +1,15 @@
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
+.watchdog/
+.watchdog-backup*/
+.env
+.env.*
+.DS_Store
+build/
+*.egg-info/
+wheelhouse/
