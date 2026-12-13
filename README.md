@@ -4,10 +4,13 @@
 
 # Watchdogs
 
-**Build with AI. Understand what you built.**
+**Vibe-coded a project? Now understand your codebase.**
 
-Explore your codebase, see how its pieces work together, and prepare to explain<br>
-your own project — without depending on an AI model for basic analysis.
+Built with Cursor, Claude Code, Codex, Antigravity, or another AI coding agent?<br>
+Use Watchdogs to visualize your architecture, understand how your code runs,<br>
+and confidently explain the project you built.
+
+Don't just ship AI-generated code. Understand it. Own it.
 
 [![GitHub stars](https://img.shields.io/github/stars/vinayakbhat19/Watchdogs?style=flat-square&logo=github)](https://github.com/vinayakbhat19/Watchdogs/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2d7758?style=flat-square)](LICENSE)
