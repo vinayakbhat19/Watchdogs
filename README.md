@@ -1,85 +1,232 @@
-# Watchdog v3
+<div align="center">
 
-**Understand the project you built with AI.** A local-first codebase visualizer and technical interview coach for developers who want to understand their own code instead of just generating more of it.
+<img src="docs/assets/readme/logo.svg" alt="Watchdogs logo" width="150">
 
-Watchdog indexes repository source, imports, supported call sites, Git history and matching Codex session evidence. Its deterministic views work without an LLM. Connect a local or cloud model for explanations, component summaries and adaptive interviews.
+# Watchdogs
 
-## Install and run
+**Build with AI. Understand what you built.**
 
-This is a release candidate. The package has not been published to PyPI. Requires Python 3.11+.
+Explore your codebase, see how its pieces work together, and prepare to explain<br>
+your own project — without depending on an AI model for basic analysis.
 
-Install the supplied wheel (no Node.js required for the prebuilt release):
+[![GitHub stars](https://img.shields.io/github/stars/vinayakbhat19/Watchdogs?style=flat-square&logo=github)](https://github.com/vinayakbhat19/Watchdogs/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2d7758?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Release checks](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml/badge.svg)](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml)
+[![Status](https://img.shields.io/badge/release-v3.0.0%20candidate-dba452?style=flat-square)](RELEASE_CHECKS.md)
+
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
+<a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
+
+<img src="docs/assets/readme/hero.svg" alt="Illustration of a project component graph, connected services and pastel evidence notes" width="1000">
+
+<sub>Illustration of the Watchdogs workspace. Diagrams are generated from the selected repository's static evidence.</sub>
+
+[Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
+
+</div>
+
+## What Watchdogs does
+
+AI agents can help you build an application quickly. The difficult part often starts afterward: understanding the architecture, explaining the data flow, and knowing why the project works the way it does.
+
+Watchdogs turns your local repository into an interactive learning workspace. Explore components and source connections, review Git history and matching agent evidence, and inspect individual files. Connect a model if you want a deeper explanation or a technical interview about your project.
+
+The architecture explorer works without an LLM. Model-powered features are optional.
+
+## Get started
+
+Install [Python 3.11 or newer](https://www.python.org/downloads/) and Git. Clone the project into a folder separate from the repository you want to analyze.
 
 ```bash
+git clone https://github.com/vinayakbhat19/Watchdogs.git
+cd Watchdogs
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install watchdog_local-3.0.0-py3-none-any.whl
-wd watch /absolute/path/to/project --port 4173
+python -m pip install .
+wd watch /absolute/path/to/your/project
 ```
 
-On Windows use `py -m venv .venv` and ` .venv\Scripts\Activate.ps1` in PowerShell, then the same pip and wd commands. Windows/Linux installation has not yet been verified; CI is prepared.
+Open **http://127.0.0.1:4173**. Watchdogs scans the selected repository and opens its local workspace. You can also run `wd watch` without a path and choose a folder in the interface.
 
-Open http://127.0.0.1:4173. To switch projects, click the workspace path. Watchdog stores derived evidence under `.watchdog/` in the selected repository; it is excluded from normal Git status where writable.
+The prebuilt frontend is bundled; you do not need Node.js simply to serve the included UI. For source development, use Node.js and run `npm ci && npm run build`.
 
-### Build from source
+<details>
+<summary><strong>Windows setup</strong></summary>
+
+```powershell
+git clone https://github.com/vinayakbhat19/Watchdogs.git
+cd Watchdogs
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+wd watch "C:\path\to\your\project"
+```
+
+Full cross-platform CI validation remains in progress.
+
+</details>
+
+> This is a v3.0.0 release candidate. PyPI publishing has not been completed. Install from this repository or a maintainer-provided wheel.
+
+## Showcases
+
+These short illustrations explain the intended workflows, rather than claiming to be captured screenshots.
+
+### Understand the architecture before opening every file
+
+<img src="docs/assets/readme/architecture.svg" alt="Illustrative architecture diagram with a client, application layer and persistence layer" width="850">
+
+Find the main components, follow source relationships, highlight connections and rearrange the Canvas. Open a module to inspect its source evidence.
+
+### Follow an execution path
+
+<img src="docs/assets/readme/sequence.svg" alt="Illustrative sequence diagram showing calls between browser, service and store" width="850">
+
+Explore the selected project's workflow and statically resolved calls. Switch between the architecture and sequence views or inspect the relevant files. Mermaid source can be copied for further editing.
+
+### Explain your project in a technical interview
+
+<img src="docs/assets/readme/interview.svg" alt="Illustration of an interview question, a candidate answer and assessment with a practice link" width="850">
+
+Connect a model and practice project-specific technical questions. Watchdogs evaluates how relevant your answer is instead of giving away the solution. Open a practice question in Codebase Chat when you need a full explanation.
+
+## How it works
+
+1. **Select a repository.** Watchdogs reads supported source files, links, Git history and matching Codex session evidence.
+2. **Explore the evidence.** A local SQLite database backs the architecture Canvas, code explorer and source relationships.
+3. **Choose an optional model.** Discover an installed local runtime or configure a supported cloud provider.
+4. **Learn the project.** Ask grounded questions, review design trade-offs, and practice explaining the project in an adaptive interview.
+
+```mermaid
+flowchart LR
+    R["Local repository"] --> S["Static analysis"]
+    G["Git and matching agent evidence"] --> S
+    S --> D[("Local SQLite")]
+    D --> U["Canvas and explorer"]
+    D --> Q["Context selection"]
+    Q -. "Optional model" .-> M["Local or cloud LLM"]
+    M --> L["Chat and interview"]
+```
+
+The application uses Python, FastAPI, SQLite, React, TypeScript and Vite. The CLI uses Typer.
+
+## What you can analyze
+
+Watchdogs indexes supported source files in local repositories, monorepos and standalone project folders.
+
+| Source | Evidence available |
+| --- | --- |
+| Python | Structure, imports and supported statically resolved calls |
+| JavaScript, TypeScript, HTML and CSS | Source indexing, selected direct calls, imports and HTML event handlers |
+| Go, Rust, Java, C/C++, C#, PHP, Ruby, Swift, Dart and others | Source inventory and language-dependent heuristic evidence |
+| Git repositories | Commit history and changed-file evidence |
+| Matching Codex sessions | Recorded prompts, results and associated changes |
+
+The available evidence varies by language and framework. Static diagrams do not represent measured runtime behavior. Unresolved calls are not invented.
+
+## Connect your model
+
+**Models are optional.** Use **Configure** in the local UI when you want AI-generated component explanations, codebase chat, or interviews.
+
+| Local runtimes | Cloud providers |
+| --- | --- |
+| Ollama | OpenAI |
+| LM Studio | Google Gemini |
+| Custom loopback OpenAI-compatible endpoint | Hugging Face Inference Providers, OpenRouter, Groq, DeepSeek, or a custom compatible provider |
+
+For local models, Watchdogs checks known installed runtimes and displays available models. Starting a local server requires an explicit user action.
+
+For cloud models, recognizable API key formats suggest the correct provider. Ambiguous formats require manual selection. Keys remain in server memory, and cloud use requires explicit consent for the selected repository.
+
+Local Ollama connectivity has been verified. Other live provider and runtime checks remain listed in [RELEASE_CHECKS.md](RELEASE_CHECKS.md).
+
+## Also in the box
+
+- **Repository explorer:** search and browse files with a read-only source preview.
+- **Decisions and review:** inspect Git history, supported agent activity and heuristic health findings.
+- **Voice:** optional dictation, spoken responses and turn-based voice interviews in supported browsers.
+- **Local conversation history:** saved in the browser for the selected project.
+- **Command-line interface:** run static scans, inspect health findings and export evidence from the terminal.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+wd scan /path/to/project --no-llm
+wd health /path/to/project
+wd watch /path/to/project
+```
+
+Run `wd --help` for the complete command list.
+
+## FAQ
+
+<details>
+<summary><strong>Do I need an API key?</strong></summary>
+
+No. Static indexing, architecture exploration, the file viewer and supported history views work without any model. AI explanations and adaptive interviews require a configured local or cloud model.
+
+</details>
+
+<details>
+<summary><strong>Does Watchdogs change my code?</strong></summary>
+
+The application reads source to build evidence and does not silently rewrite project source. It stores derived evidence in the project's `.watchdog/` directory and excludes that directory from normal Git status where writable.
+
+</details>
+
+<details>
+<summary><strong>Does my project get uploaded?</strong></summary>
+
+Static analysis runs locally. A configured cloud model may receive user messages, source paths, indexed identifiers and relationships after consent. Raw source excerpts, Git diffs, agent-session logs and prior local summaries are not intentionally included in cloud prompts. Browser speech recognition may use a browser-operated remote service. See [SECURITY.md](SECURITY.md).
+
+</details>
+
+<details>
+<summary><strong>Are the diagrams runtime traces?</strong></summary>
+
+No. They represent static source evidence and statically resolved call sites. Some relationships cannot be resolved, particularly with dynamic dispatch and framework-specific conventions.
+
+</details>
+
+<details>
+<summary><strong>Can I host Watchdogs publicly?</strong></summary>
+
+No. The current application is a localhost-only, single-user development tool and is not designed for public multi-user deployment.
+
+</details>
+
+## Documentation
+
+- [Release checks and benchmark results](RELEASE_CHECKS.md): real repository scans, synthetic benchmarks, known limitations and pending validation.
+- [Security and privacy](SECURITY.md): threat model, cloud consent and security review.
+- [Contributing](CONTRIBUTING.md): developer setup, testing and contribution guidance.
+- [Design notes](DESIGN.md): reference product design.
+- [GitHub Actions](https://github.com/vinayakbhat19/Watchdogs/actions): live build and dependency-audit status.
+
+For source development:
+
+```bash
 python -m pip install -e ".[test]"
 npm ci
 npm run build
 python -m pytest -q
-wd watch /absolute/path/to/project
 ```
 
-The wheel includes the compiled UI. Node.js is needed only for frontend development/builds. The installed import namespace is `watchdog_local` to avoid collision with the unrelated `watchdog` filesystem library.
+## Community
 
-## Features
+Built something with AI and had trouble explaining it afterward? Share a minimal, non-sensitive example and tell us what was difficult to understand.
 
-- **Canvas:** high-level components, movable nodes, saved positions, colored sticky notes and highlighted source relationships.
-- **Architecture:** detailed module connections, workflow and sequence views, fit/reset/fullscreen. Mermaid source export without executing a remote script.
-- **Repository explorer:** expandable folder tree, searchable files, read-only syntax-colored code preview.
-- **Decisions and review:** indexed Git history, matching Codex evidence and heuristic health findings.
-- **Codebase chat:** grounded model explanations with source references and local browser conversation history.
-- **Interview:** adaptive project-level questions, assessment, no solution disclosure, and practice links to Codebase Chat.
-- **Voice:** optional turn-based speech recognition and spoken responses.
-- **Model connection:** discovers Ollama and LM Studio, explicit runtime start, cloud provider/key detection, and automatic model analysis once connected.
+- [Open an issue](https://github.com/vinayakbhat19/Watchdogs/issues) to report a bug or suggest a feature.
+- [Open a pull request](https://github.com/vinayakbhat19/Watchdogs/pulls) to improve the parsers, UI, docs or tests.
+- For security issues, follow [SECURITY.md](SECURITY.md). Never post private source, credentials or agent logs.
 
-## Data flow
+## License
 
-```mermaid
-flowchart LR
-  R[Selected repository] --> S[Static scanner and Git collector]
-  S --> D[(Local SQLite evidence)]
-  D --> U[Local Watchdog UI]
-  D --> C[Bounded context selection]
-  C --> M[Optional configured model]
-  M --> U
-```
+[MIT](LICENSE). Bundled third-party font notices are available in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
-Architecture relationships are **static evidence**, not observed runtime execution. Python direct calls, selected instance methods and direct JavaScript/HTML handlers receive deeper resolution. Other supported languages receive varying levels of indexing and heuristic analysis. Generated/vendor directories and recognized private files are excluded. Large files remain visible in inventory but may be excluded from the source index.
+<div align="center">
 
-## Model setup and privacy
+**Built by [Vinayak Bhat](https://github.com/vinayakbhat19).**
 
-Static analysis does not require a model. Use Configure to discover a running local model or explicitly start an installed runtime. Cloud models require API key and consent; recognized key formats suggest the provider, and ambiguous keys require provider selection. API keys remain in server memory. Cloud configuration is not automatically reused after a server restart or across repositories.
+If Watchdogs helps you better understand what you build, consider starring the project.
 
-Cloud requests may include user messages, source paths, indexed identifiers and relationships. Raw source excerpts, Git patches, agent history and prior local model summaries are not intentionally sent to cloud models. Browser voice recognition may use the browser's remote speech service. Read [SECURITY.md](SECURITY.md) for limitations and the threat model.
-
-Watchdog is **localhost-only and single-user**. Do not expose it via a reverse proxy or public tunnel. It does not provide multi-user authentication, comprehensive secret detection, or a security certification.
-
-## CLI
-
-| Command | Purpose |
-| --- | --- |
-| `wd watch [path]` | Watch a repository and serve UI |
-| `wd serve [path]` | Serve local UI |
-| `wd scan [path] --no-llm` | Deterministic scan |
-| `wd health [path]` | Static health checks |
-| `wd ask "question" [path]` | Terminal evidence query |
-| `wd interview [path]` | Terminal interview |
-| `wd export [path] --output report.json` | Export evidence |
-
-## Release status
-
-See [RELEASE_CHECKS.md](RELEASE_CHECKS.md) for actual test results and remaining blockers. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance. Third-party font notices are bundled in THIRD_PARTY_NOTICES.txt. The owner must select a project license before declaring this open source.
+</div>
