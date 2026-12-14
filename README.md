@@ -23,9 +23,9 @@ Don't just ship AI-generated code. Understand it. Own it.
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
 
-<img src="docs/assets/readme/hero.svg" alt="Illustration of a project component graph, connected services and pastel evidence notes" width="1000">
+<img src="docs/assets/readme/live-canvas.png" alt="Actual Watchdogs Canvas running against its own repository" width="1000">
 
-<sub>Illustration of the Watchdogs workspace. Diagrams are generated from the selected repository's static evidence.</sub>
+<sub>Actual Watchdogs Canvas captured in Chromium on Ubuntu on 14 December 2026, scanning the public Watchdogs repository without an LLM.</sub>
 
 [Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
 
@@ -99,15 +99,15 @@ GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12.
 
 A static-only export of the actual bundled interface is now generated from the public Watchdogs repository. It contains source-derived architecture evidence, not invented runtime traces. AI, source previews, private history and live project switching are unavailable in the demo.
 
-See the [public demo and browser smoke workflow](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/public-demo.yml) for the build and downloadable demo artifact once CI completes. Extract the artifact and serve it locally with `python -m http.server 8000` from its directory. A hosted GitHub Pages link will be added after deployment is verified.
+See the [public demo and browser smoke workflow](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/public-demo.yml) for ongoing validation. [Download the verified demo artifact](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254/artifacts/16741484357) (GitHub sign-in may be required). Extract the artifact and serve it locally with `python -m http.server 8000` from its directory. A hosted GitHub Pages link will be added after deployment is verified.
 
 ## Showcases
 
-These short illustrations explain the intended workflows, rather than claiming to be captured screenshots.
+The Canvas and component architecture screenshots below come from a real browser smoke test. The sequence and interview illustrations explain their intended workflows.
 
 ### Understand the architecture before opening every file
 
-<img src="docs/assets/readme/architecture.svg" alt="Illustrative architecture diagram with a client, application layer and persistence layer" width="850">
+<img src="docs/assets/readme/live-architecture.png" alt="Actual Watchdogs component architecture view on its own repository" width="850">
 
 Find the main components, follow source relationships, highlight connections and rearrange the Canvas. Open a module to inspect its source evidence.
 
