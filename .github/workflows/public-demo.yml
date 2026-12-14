@@ -1,0 +1,96 @@
+name: Public demo and browser smoke
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: Deploy to GitHub Pages (enable Actions as Pages source first)
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'watchdog/**'
+      - 'src/**'
+      - 'scripts/build_public_demo.py'
+      - '.github/workflows/public-demo.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv /tmp/watchdogs-clean
+      - run: /tmp/watchdogs-clean/bin/python -m pip install '.[test]' playwright
+      - run: /tmp/watchdogs-clean/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/watchdogs-clean/bin/python scripts/build_public_demo.py --output /tmp/watchdogs-demo
+      - name: Test real Canvas and read-only demo
+        shell: bash
+        run: |
+          mkdir -p /tmp/watchdogs-repository screenshots
+          git archive HEAD | tar -x -C /tmp/watchdogs-repository
+          /tmp/watchdogs-clean/bin/wd watch /tmp/watchdogs-repository --port 4173 > /tmp/watchdogs-server.log 2>&1 &
+          python -m http.server 4174 --bind 127.0.0.1 --directory /tmp/watchdogs-demo > /tmp/watchdogs-demo.log 2>&1 &
+          /tmp/watchdogs-clean/bin/python - <<'PY'
+          import time
+          from urllib.request import urlopen
+          from playwright.sync_api import sync_playwright
+          for port in (4173,4174):
+              for _ in range(60):
+                  try:
+                      with urlopen(f'http://127.0.0.1:{port}/',timeout=1) as response:
+                          assert response.status == 200
+                      break
+                  except OSError:
+                      time.sleep(1)
+              else:
+                  raise RuntimeError(f'Server {port} did not start')
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for port, label in [(4173,'live'),(4174,'demo')]:
+                  page = browser.new_page(viewport={'width':1600,'height':1000}, device_scale_factor=1)
+                  errors = []
+                  page.on('pageerror', lambda error: errors.append(str(error)))
+                  page.goto(f'http://127.0.0.1:{port}/')
+                  page.get_by_text('resolved connections',exact=False).first.wait_for(timeout=30000)
+                  page.get_by_role('button',name='Fit',exact=True).first.click()
+                  page.screenshot(path=f'screenshots/{label}-canvas.png')
+                  page.get_by_role('navigation',name='Primary navigation').get_by_role('button',name='Architecture',exact=True).click()
+                  page.get_by_role('button',name='Fit',exact=True).first.wait_for(timeout=30000)
+                  page.screenshot(path=f'screenshots/{label}-architecture.png')
+                  assert not errors, errors
+                  if label == 'demo':
+                      status = page.evaluate("fetch('/api/project/select',{method:'POST',body:'{}'}).then(r=>r.status)")
+                      assert status == 403, status
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watchdogs-browser-screenshots
+          path: screenshots/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchdogs-static-demo
+          path: /tmp/watchdogs-demo/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
+        with:
+          path: /tmp/watchdogs-demo
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified static demo
+        id: deployment
+        uses: actions/deploy-pages@v4
