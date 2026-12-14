@@ -23,8 +23,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m venv /tmp/watchdogs-clean
-      - run: /tmp/watchdogs-clean/bin/python -m pip install '.[test]' playwright
+      - run: /tmp/watchdogs-clean/bin/python -m pip install '.[test]' playwright pillow pipx uv
       - run: /tmp/watchdogs-clean/bin/python -m playwright install --with-deps chromium
+      - name: Verify published PyPI installation shortcuts
+        env:
+          PIPX_HOME: /tmp/watchdogs-pipx
+          PIPX_BIN_DIR: /tmp/watchdogs-pipx-bin
+          UV_CACHE_DIR: /tmp/watchdogs-uv-cache
+        run: |
+          /tmp/watchdogs-clean/bin/python -m pipx install watchdog-local==3.1.0
+          /tmp/watchdogs-pipx-bin/wd --help
+          /tmp/watchdogs-clean/bin/uvx --from watchdog-local==3.1.0 wd --help
       - run: /tmp/watchdogs-clean/bin/python scripts/build_public_demo.py --output /tmp/watchdogs-demo
       - name: Test real Canvas and read-only demo
         shell: bash
@@ -34,7 +43,8 @@ jobs:
           /tmp/watchdogs-clean/bin/wd watch /tmp/watchdogs-repository --port 4173 > /tmp/watchdogs-server.log 2>&1 &
           python -m http.server 4174 --bind 127.0.0.1 --directory /tmp/watchdogs-demo > /tmp/watchdogs-demo.log 2>&1 &
           /tmp/watchdogs-clean/bin/python - <<'PY'
-          import time
+          import time, io
+          from PIL import Image
           from urllib.request import urlopen
           from playwright.sync_api import sync_playwright
           for port in (4173,4174):
@@ -57,9 +67,44 @@ jobs:
                   page.get_by_text('resolved connections',exact=False).first.wait_for(timeout=30000)
                   page.get_by_role('button',name='Fit',exact=True).first.click()
                   page.screenshot(path=f'screenshots/{label}-canvas.png')
+                  if label == 'live':
+                      frames = []
+                      def capture():
+                          im = Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                          im.thumbnail((1120,700))
+                          frames.append(im.convert('P',palette=Image.Palette.ADAPTIVE,colors=96))
+                      node = page.locator('.system-node.draggable').filter(has_text='Scripts').first
+                      node.wait_for(timeout=15000)
+                      capture()
+                      node.hover()
+                      page.wait_for_timeout(200)
+                      capture()
+                      box = node.bounding_box()
+                      assert box, 'Canvas node has no bounding box'
+                      x,y=box['x']+box['width']/2,box['y']+box['height']/2
+                      page.mouse.move(x,y)
+                      page.mouse.down()
+                      for i in range(1,9):
+                          page.mouse.move(x+i*8,y+i*10)
+                          page.wait_for_timeout(100)
+                          capture()
+                      page.mouse.up()
+                      page.wait_for_timeout(200)
+                      moved=node.bounding_box()
+                      assert moved and abs(moved['y']-box['y']) > 20, 'Canvas drag did not move node'
+                      capture()
+                      page.get_by_role('button',name='Reset layout',exact=True).first.click()
+                      page.wait_for_timeout(200)
+                      capture()
+                      frames[0].save('screenshots/live-canvas.gif',save_all=True,append_images=frames[1:],duration=[1100]+[170]*(len(frames)-2)+[1300],loop=0,optimize=True)
                   page.get_by_role('navigation',name='Primary navigation').get_by_role('button',name='Architecture',exact=True).click()
                   page.get_by_role('button',name='Fit',exact=True).first.wait_for(timeout=30000)
                   page.screenshot(path=f'screenshots/{label}-architecture.png')
+                  if label == 'live':
+                      for tab, marker, filename in [('How it runs','Execution pathways','live-workflow.png'),('Sequence','Execution sequence','live-sequence.png'),('Files','Select a file','live-files.png')]:
+                          page.get_by_role('button',name=tab,exact=True).first.click()
+                          page.wait_for_timeout(500)
+                          page.screenshot(path='screenshots/'+filename)
                   assert not errors, errors
                   if label == 'demo':
                       status = page.evaluate("fetch('/api/project/select',{method:'POST',body:'{}'}).then(r=>r.status)")
