@@ -21,6 +21,10 @@ The last repository has syntax/import evidence but no independently resolved dir
 
 These timings exclude Git/agent history, model inference, full graph rendering, and UI latency. Synthetic files are tiny; larger realistic repositories will behave differently. Reproduce with `PYTHONPATH=. python scripts/release_check.py --benchmark`.
 
+## v3.1.0 release — 14 December 2026
+
+All seven [release checks](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49274388951) passed on Ubuntu, Windows and macOS (Python 3.11/3.12), including the dependency audit. The [publication workflow](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49280081605) passed build, fresh wheel installation, PyPI publication and GitHub beta release creation.
+
 ## Tested on — 14 December 2026
 
 The [public demo and browser smoke run](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254) passed: clean virtual environment, dependency installation, launch against a committed copy of Watchdogs, Chromium Canvas fit and Architecture navigation, screenshots, read-only demo generation, and rejection of demo POST requests. This is targeted automated coverage, not a comprehensive browser or security audit. The real screenshots are available in the README. GitHub Pages deployment has not yet been enabled or verified.
@@ -43,4 +47,4 @@ The [public demo and browser smoke run](https://github.com/vinayakbhat19/Watchdo
 - [ ] Verify maintainer security reporting contact.
 - [ ] Public Git repository history/staging audit and publishing approval.
 
-The [GitHub Actions release checks](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49113622644) passed all seven jobs, including npm audit and pip-audit, for commit `f4491e4`. This confirms the tested CI matrix, not an independent security audit. The package is **not published on PyPI**. Do not describe this as a fully audited, production-ready or universally accurate system.
+The [GitHub Actions release checks](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49113622644) passed all seven jobs, including npm audit and pip-audit, for commit `f4491e4`. This confirms the tested CI matrix, not an independent security audit. The v3.1.0 [publication workflow](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49280081605) completed successfully, including PyPI publication and GitHub beta release creation. Independent installation from the public PyPI index via pipx and uvx remains pending. Do not describe this as a fully audited, production-ready or universally accurate system.
