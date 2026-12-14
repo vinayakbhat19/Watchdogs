@@ -27,7 +27,7 @@ All seven [release checks](https://github.com/vinayakbhat19/Watchdogs/actions/ru
 
 ## Tested on — 14 December 2026
 
-The [public demo and browser smoke run](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254) passed: clean virtual environment, dependency installation, launch against a committed copy of Watchdogs, Chromium Canvas fit and Architecture navigation, screenshots, read-only demo generation, and rejection of demo POST requests. This is targeted automated coverage, not a comprehensive browser or security audit. The real screenshots are available in the README. GitHub Pages deployment has not yet been enabled or verified.
+The [public demo and browser smoke run](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254) passed: clean virtual environment, dependency installation, launch against a committed copy of Watchdogs, Chromium Canvas fit and Architecture navigation, screenshots, read-only demo generation, and rejection of demo POST requests. This is targeted automated coverage, not a comprehensive browser or security audit. The real screenshots are available in the README. The [GitHub Pages deployment run](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49275623241) completed successfully: [interactive demo](https://vinayakbhat19.github.io/Watchdogs/).
 
 ## Validation status
 - [x] 48 backend regression tests and production frontend build.
