@@ -1,0 +1,99 @@
+name: Capture public project showcase
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/showcase.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vinayakbhat19/promptshield
+          ref: 1690b515c697dedc13c265587db5f985f1004329
+          path: showcase-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv /tmp/watchdogs-showcase-env
+      - run: /tmp/watchdogs-showcase-env/bin/python -m pip install . playwright pillow
+      - run: /tmp/watchdogs-showcase-env/bin/python -m playwright install --with-deps chromium
+      - name: Record actual PromptShield Canvas
+        shell: bash
+        run: |
+          mkdir -p /tmp/PromptShield screenshots
+          git -C showcase-source archive HEAD | tar -x -C /tmp/PromptShield
+          /tmp/watchdogs-showcase-env/bin/wd watch /tmp/PromptShield --port 4173 > /tmp/showcase-server.log 2>&1 &
+          /tmp/watchdogs-showcase-env/bin/python - <<'PY'
+          import time, io
+          from urllib.request import urlopen
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          for _ in range(60):
+              try:
+                  with urlopen('http://127.0.0.1:4173/',timeout=1) as response:
+                      assert response.status == 200
+                  break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise RuntimeError('Watchdogs server did not start')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1600,'height':1000},device_scale_factor=1)
+              page.goto('http://127.0.0.1:4173/')
+              nodes=page.locator('.system-node.draggable')
+              nodes.first.wait_for(timeout=30000)
+              page.get_by_role('button',name='Fit',exact=True).first.click()
+              page.wait_for_timeout(500)
+              print('Canvas nodes',nodes.count(),'labels:',nodes.all_text_contents())
+              assert nodes.count()>=4
+              page.screenshot(path='screenshots/promptshield-canvas.png')
+              frames=[]
+              def frame():
+                  im=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                  im.thumbnail((1120,700))
+                  frames.append(im.convert('P',palette=Image.Palette.ADAPTIVE,colors=96))
+              frame()
+              node=nodes.filter(has_text='Core').first
+              if not node.count(): node=nodes.filter(has_text='Api').first
+              if not node.count(): node=nodes.first
+              node.hover()
+              page.wait_for_timeout(200)
+              frame()
+              box=node.bounding_box()
+              assert box
+              x,y=box['x']+box['width']/2,box['y']+box['height']/2
+              page.mouse.move(x,y)
+              page.mouse.down()
+              for i in range(1,9):
+                  page.mouse.move(x+i*7,y+i*7)
+                  page.wait_for_timeout(100)
+                  frame()
+              page.mouse.up()
+              page.wait_for_timeout(250)
+              moved=node.bounding_box()
+              assert moved and abs(moved['y']-box['y'])>15
+              frame()
+              page.get_by_role('button',name='Reset layout',exact=True).first.click()
+              page.get_by_role('button',name='Fit',exact=True).first.click()
+              page.wait_for_timeout(250)
+              frame()
+              frames[0].save('screenshots/promptshield-canvas.gif',save_all=True,append_images=frames[1:],duration=[1000]+[175]*(len(frames)-2)+[1200],loop=0,optimize=True)
+              page.get_by_role('navigation',name='Primary navigation').get_by_role('button',name='Architecture',exact=True).click()
+              page.get_by_role('button',name='Fit',exact=True).first.wait_for(timeout=30000)
+              page.wait_for_timeout(1200)
+              page.get_by_role('button',name='Fit',exact=True).first.click()
+              page.screenshot(path='screenshots/promptshield-architecture.png')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promptshield-showcase
+          path: screenshots/
