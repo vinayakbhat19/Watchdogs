@@ -102,7 +102,7 @@ jobs:
                   page.screenshot(path=f'screenshots/{label}-architecture.png')
                   if label == 'live':
                       for tab, marker, filename in [('How it runs','Execution pathways','live-workflow.png'),('Sequence','Execution sequence','live-sequence.png'),('Files','Select a file','live-files.png')]:
-                          page.get_by_role('button',name=tab,exact=True).first.click()
+                          page.get_by_role('tab',name=tab,exact=True).first.click()
                           page.wait_for_timeout(500)
                           page.screenshot(path='screenshots/'+filename)
                   assert not errors, errors
