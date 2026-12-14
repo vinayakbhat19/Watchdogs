@@ -21,6 +21,7 @@ Don't just ship AI-generated code. Understand it. Own it.
 [![PyPI](https://img.shields.io/pypi/v/watchdog-local?style=flat-square)](https://pypi.org/project/watchdog-local/)
 [![Release](https://img.shields.io/badge/release-v3.1.0%20beta-dba452?style=flat-square)](https://github.com/vinayakbhat19/Watchdogs/releases/tag/v3.1.0)
 
+<a href="https://vinayakbhat19.github.io/Watchdogs/"><img alt="Try live demo" src="https://img.shields.io/badge/Try%20live%20demo-275e47?style=for-the-badge" height="38"></a>
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
 
@@ -28,7 +29,7 @@ Don't just ship AI-generated code. Understand it. Own it.
 
 <sub>Actual Watchdogs Canvas captured in Chromium on Ubuntu on 14 December 2026, scanning the public Watchdogs repository without an LLM.</sub>
 
-[Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
+[Live demo](https://vinayakbhat19.github.io/Watchdogs/) · [Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
 
 </div>
 
@@ -60,6 +61,9 @@ uvx --from watchdog-local==3.1.0 wd watch /absolute/path/to/your/project
 ```
 
 The release workflow verified fresh installation of the built wheel and successful PyPI publication. Independent pipx/uvx checks against PyPI remain pending.
+
+<details>
+<summary>Alternative installation from GitHub or source</summary>
 
 ### Install from GitHub
 
@@ -111,13 +115,17 @@ GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12.
 
 </details>
 
+</details>
+
 > Watchdogs v3.1.0 is available as a public beta on [PyPI](https://pypi.org/project/watchdog-local/3.1.0/) and [GitHub Releases](https://github.com/vinayakbhat19/Watchdogs/releases/tag/v3.1.0).
 
 ## Try the read-only demo
 
+**[Open the interactive Watchdogs demo — no installation or API key required.](https://vinayakbhat19.github.io/Watchdogs/)**
+
 A static-only export of the actual bundled interface is now generated from the public Watchdogs repository. It contains source-derived architecture evidence, not invented runtime traces. AI, source previews, private history and live project switching are unavailable in the demo.
 
-See the [public demo and browser smoke workflow](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/public-demo.yml) for ongoing validation. [Download the verified demo artifact](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254/artifacts/16741484357) (GitHub sign-in may be required). Extract the artifact and serve it locally with `python -m http.server 8000` from its directory. A hosted GitHub Pages link will be added after deployment is verified.
+See the [public demo and browser smoke workflow](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/public-demo.yml) for ongoing validation. [Download the verified demo artifact](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49269264254/artifacts/16741484357) (GitHub sign-in may be required). Extract the artifact and serve it locally with `python -m http.server 8000` from its directory. The [GitHub Pages deployment workflow](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49275623241) succeeded.
 
 ## Showcases
 
