@@ -13,7 +13,7 @@ from .git_collector import collect_git
 from .health import run_health
 from .model import OpenAICompatibleModel
 from .scanner import scan_repository
-from .session_adapter import collect_codex
+from .session_adapter import collect_agent_sessions
 from .store import EvidenceStore
 
 app = typer.Typer(help="Watchdog local evidence engine")
@@ -44,7 +44,7 @@ def scan(
     result = scan_repository(root, store)
     result.update(cluster_repository(store))
     result["commits"] = collect_git(root, store)
-    result["sessions"] = collect_codex(root, store)
+    result["sessions"] = collect_agent_sessions(root, store)
     result["findings"] = run_health(root, store)
     if model_url and not no_llm:
         parsed=urlsplit(model_url)

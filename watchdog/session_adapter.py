@@ -257,3 +257,27 @@ def collect_cursor(root: Path, store: EvidenceStore) -> int:
             count += 1
     store.commit()
     return count
+
+
+def agent_signature() -> tuple[tuple[str, int, int], ...]:
+    """Return a combined mtime/size signature across supported local agent session directories."""
+    sig = list(codex_signature())
+    for base in (Path.home() / ".claude" / "projects", Path.home() / ".cursor" / "projects", Path.home() / ".cursor" / "chats"):
+        if not base.exists():
+            continue
+        for path in base.rglob("*.jsonl"):
+            if path.is_symlink():
+                continue
+            try:
+                st = path.stat()
+            except OSError:
+                continue
+            sig.append((str(path), st.st_mtime_ns, st.st_size))
+    return tuple(sorted(sig))
+
+
+def collect_agent_sessions(root: Path, store: EvidenceStore, *, consent: bool = True) -> int:
+    """Collect matching local agent sessions across Codex, Claude Code, and Cursor."""
+    if not consent:
+        return 0
+    return collect_codex(root, store) + collect_claude_code(root, store) + collect_cursor(root, store)

@@ -39,7 +39,7 @@ def build(repo: Path, output: Path):
             for m in tar.getmembers():
                 if not (m.isfile() or m.isdir()): raise ValueError('Unsupported archive member')
             tar.extractall(root,filter='data')
-        with patch('watchdog_local.api.collect_codex',return_value=0):
+        with patch('watchdog_local.api.collect_agent_sessions',return_value=0):
             with TestClient(create_app(root,watch=False),base_url='http://127.0.0.1') as client:
                 data={}
                 for endpoint in ENDPOINTS:

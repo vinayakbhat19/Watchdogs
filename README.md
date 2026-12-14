@@ -18,7 +18,7 @@ Don't just ship AI-generated code. Understand it. Own it.
 [![License: MIT](https://img.shields.io/badge/license-MIT-2d7758?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Release checks](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml/badge.svg)](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml)
-[![Status](https://img.shields.io/badge/release-v3.0.0%20candidate-dba452?style=flat-square)](RELEASE_CHECKS.md)
+[![Status](https://img.shields.io/badge/release-v3.1.0%20candidate-dba452?style=flat-square)](RELEASE_CHECKS.md)
 
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
@@ -93,7 +93,7 @@ GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12.
 
 </details>
 
-> This is a v3.0.0 release candidate. PyPI publishing has not been completed. Install from this repository or a maintainer-provided wheel.
+> This is a v3.1.0 release candidate. PyPI publishing has not been completed. Install from this repository or a maintainer-provided wheel.
 
 ## Try the read-only demo
 

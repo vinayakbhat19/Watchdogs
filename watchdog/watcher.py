@@ -12,7 +12,7 @@ from .clusterer import cluster_repository
 from .git_collector import collect_git
 from .health import run_health
 from .scanner import iter_source_files, scan_repository
-from .session_adapter import codex_signature, collect_codex
+from .session_adapter import agent_signature, collect_agent_sessions
 from .store import EvidenceStore
 
 
@@ -84,7 +84,7 @@ class RepositoryWatcher:
             result = self._rescan()
             self._publish("scan.complete", result)
         git_signature = self._git_signature()
-        session_signature = codex_signature()
+        session_signature = agent_signature()
         while not self._stop.wait(self.interval):
             current = self._file_snapshot()
             changed = sorted(path for path in set(current) | set(self._snapshot) if current.get(path) != self._snapshot.get(path))
@@ -93,10 +93,10 @@ class RepositoryWatcher:
                 result = self._rescan()
                 self._publish("files.changed", {**result, "files": changed})
                 git_signature = self._git_signature()
-                session_signature = codex_signature()
+                session_signature = agent_signature()
                 continue
             next_git_signature = self._git_signature()
-            next_session_signature = codex_signature()
+            next_session_signature = agent_signature()
             git_changed = next_git_signature != git_signature
             sessions_changed = next_session_signature != session_signature
             if git_changed:
@@ -105,7 +105,7 @@ class RepositoryWatcher:
             else:
                 commits = None
             if sessions_changed:
-                sessions = collect_codex(self.root, self.store)
+                sessions = collect_agent_sessions(self.root, self.store)
                 session_signature = next_session_signature
             else:
                 sessions = None
@@ -135,6 +135,6 @@ class RepositoryWatcher:
             result = scan_repository(self.root, self.store)
             result.update(cluster_repository(self.store))
             result["commits"] = collect_git(self.root, self.store)
-            result["sessions"] = collect_codex(self.root, self.store)
+            result["sessions"] = collect_agent_sessions(self.root, self.store)
             result["findings"] = run_health(self.root, self.store)
             return result
