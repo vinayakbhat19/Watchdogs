@@ -12,13 +12,14 @@ and confidently explain the project you built.
 
 Don't just ship AI-generated code. Understand it. Own it.
 
-**Session history:** Codex today; Cursor, Claude Code and Antigravity session adapters are not yet supported. Git and static source analysis work independently of your coding agent.
+**Session history:** Codex, plus initial Claude Code and Cursor JSONL adapters. Coverage depends on the local transcript format; Antigravity conversation history is not yet supported. Git and static source analysis work independently of your coding agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/vinayakbhat19/Watchdogs?style=flat-square&logo=github)](https://github.com/vinayakbhat19/Watchdogs/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2d7758?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Release checks](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml/badge.svg)](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/ci.yml)
-[![Status](https://img.shields.io/badge/release-v3.1.0%20candidate-dba452?style=flat-square)](RELEASE_CHECKS.md)
+[![PyPI](https://img.shields.io/pypi/v/watchdog-local?style=flat-square)](https://pypi.org/project/watchdog-local/)
+[![Release](https://img.shields.io/badge/release-v3.1.0%20beta-dba452?style=flat-square)](https://github.com/vinayakbhat19/Watchdogs/releases/tag/v3.1.0)
 
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
@@ -43,7 +44,24 @@ The architecture explorer works without an LLM. Model-powered features are optio
 
 Install [Python 3.11 or newer](https://www.python.org/downloads/) and Git.
 
-### Quick start (from GitHub)
+### Quick start (PyPI)
+
+Install the published package with [pipx](https://pipx.pypa.io/):
+
+```bash
+pipx install watchdog-local==3.1.0
+wd watch /absolute/path/to/your/project
+```
+
+Or run it without a persistent installation using [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from watchdog-local==3.1.0 wd watch /absolute/path/to/your/project
+```
+
+The release workflow verified fresh installation of the built wheel and successful PyPI publication. Independent pipx/uvx checks against PyPI remain pending.
+
+### Install from GitHub
 
 If you already use [uv](https://docs.astral.sh/uv/), you can try the repository directly without cloning it yourself:
 
@@ -93,7 +111,7 @@ GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12.
 
 </details>
 
-> This is a v3.1.0 release candidate. PyPI publishing has not been completed. Install from this repository or a maintainer-provided wheel.
+> Watchdogs v3.1.0 is available as a public beta on [PyPI](https://pypi.org/project/watchdog-local/3.1.0/) and [GitHub Releases](https://github.com/vinayakbhat19/Watchdogs/releases/tag/v3.1.0).
 
 ## Try the read-only demo
 
@@ -125,7 +143,7 @@ Connect a model and practice project-specific technical questions. Watchdogs eva
 
 ## How it works
 
-1. **Select a repository.** Watchdogs reads supported source files, links, Git history and matching Codex session evidence.
+1. **Select a repository.** Watchdogs reads supported source files, links, Git history and matching supported local agent session evidence.
 2. **Explore the evidence.** A local SQLite database backs the architecture Canvas, code explorer and source relationships.
 3. **Choose an optional model.** Discover an installed local runtime or configure a supported cloud provider.
 4. **Learn the project.** Ask grounded questions, review design trade-offs, and practice explaining the project in an adaptive interview.
@@ -153,7 +171,7 @@ Watchdogs indexes supported source files in local repositories, monorepos and st
 | JavaScript, TypeScript, HTML and CSS | Source indexing, selected direct calls, imports and HTML event handlers |
 | Go, Rust, Java, C/C++, C#, PHP, Ruby, Swift, Dart and others | Source inventory and language-dependent heuristic evidence |
 | Git repositories | Commit history and changed-file evidence |
-| Matching Codex sessions | Recorded prompts, results and associated changes |
+| Supported Codex, Claude Code and Cursor session formats | Recorded prompts, results and associated changes |
 
 The available evidence varies by language and framework. Static diagrams do not represent measured runtime behavior. Unresolved calls are not invented.
 
