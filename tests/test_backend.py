@@ -751,3 +751,29 @@ def test_remaining_cloud_provider_presets(tmp_path,monkeypatch):
     for provider,key,url in [("groq","gsk_synthetic","https://api.groq.com/openai/v1"),("openrouter","sk-or-v1-synthetic","https://openrouter.ai/api/v1"),("deepseek","sk-synthetic","https://api.deepseek.com")]:
         response=c.post("/api/model",json={"provider":"cloud","cloud_provider":provider,"api_key":key,"model":"test-model","allow_cloud":True})
         assert response.status_code==200 and response.json()["url"]==url
+
+
+def test_claude_code_and_cursor_adapters(tmp_path: Path, monkeypatch):
+    from watchdog_local.session_adapter import collect_claude_code, collect_cursor
+    root = tmp_path / "repo"
+    root.mkdir()
+    home = tmp_path / "home"
+    claude_dir = home / ".claude" / "projects" / "demo"
+    claude_dir.mkdir(parents=True)
+    (claude_dir / "sess1.jsonl").write_text("\n".join([
+        json.dumps({"cwd": str(root), "type": "user", "timestamp": "2026-12-14T10:00:00Z", "message": {"content": "Add health endpoint"}}),
+        json.dumps({"cwd": str(root), "type": "assistant", "message": {"content": [{"type": "tool_use", "name": "edit_file", "input": {"file_path": "app.py"}}, {"type": "text", "text": "Added /health"}]}}),
+    ]) + "\n")
+    cursor_dir = home / ".cursor" / "chats" / "demo"
+    cursor_dir.mkdir(parents=True)
+    (cursor_dir / "cur1.jsonl").write_text("\n".join([
+        json.dumps({"workspace": str(root), "role": "user", "timestamp": "2026-12-14T11:00:00Z", "content": "Fix CSS"}),
+        json.dumps({"workspace": str(root), "role": "assistant", "content": "Updated styles.css"}),
+    ]) + "\n")
+    monkeypatch.setattr(Path, "home", lambda: home)
+    store = EvidenceStore(tmp_path / "evidence.db")
+    assert collect_claude_code(root, store) == 1
+    assert collect_cursor(root, store) == 1
+    agents = {r["agent"] for r in store.all("SELECT agent FROM sessions")}
+    assert agents == {"Claude Code", "Cursor"}
+    store.close()

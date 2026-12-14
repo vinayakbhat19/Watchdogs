@@ -132,3 +132,128 @@ def _edited_files(tool_name: str, arguments: str | dict, root: Path) -> list[str
         if normalized and ".." not in candidate.parts:
             paths.append(normalized)
     return list(dict.fromkeys(paths))
+
+
+def collect_claude_code(root: Path, store: EvidenceStore) -> int:
+    """Collect matching Claude Code local session transcripts (~/.claude/projects/*.jsonl)."""
+    projects_root = Path.home() / ".claude" / "projects"
+    if not projects_root.exists():
+        return 0
+    count = 0
+    resolved_root = root.resolve()
+    for path in projects_root.rglob("*.jsonl"):
+        if path.is_symlink():
+            continue
+        try:
+            if path.stat().st_size > 25_000_000:
+                continue
+        except OSError:
+            continue
+        repo_match = False
+        turns: list[dict] = []
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            cwd = event.get("cwd", "")
+            if cwd:
+                try:
+                    repo_match = Path(cwd).resolve().is_relative_to(resolved_root)
+                except (OSError, RuntimeError):
+                    repo_match = False
+            if not repo_match:
+                continue
+            etype = event.get("type")
+            msg = event.get("message", {}) if isinstance(event.get("message"), dict) else {}
+            if etype == "user":
+                content = msg.get("content", "")
+                if isinstance(content, list):
+                    text = "\n".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text").strip()
+                else:
+                    text = str(content).strip()
+                if text:
+                    turns.append({"time": event.get("timestamp", ""), "prompt": redact_secret(text), "reasoning": "", "tools": [], "files": [], "result": ""})
+            elif etype == "assistant" and turns:
+                content = msg.get("content", [])
+                if isinstance(content, list):
+                    texts = []
+                    for b in content:
+                        if not isinstance(b, dict):
+                            continue
+                        if b.get("type") == "text":
+                            texts.append(b.get("text", ""))
+                        elif b.get("type") == "tool_use":
+                            tname = b.get("name", "tool")
+                            turns[-1]["tools"].append(tname)
+                            turns[-1]["files"].extend(_edited_files(tname, b.get("input", {}), root))
+                    if texts:
+                        turns[-1]["result"] = redact_secret("\n".join(texts).strip())
+        if not repo_match or not turns:
+            continue
+        session_id = f"claude:{path.stem}"
+        store.execute("INSERT OR REPLACE INTO sessions(id,agent,path,repo_match,tier) VALUES (?, 'Claude Code', ?, 1, 'A')", (session_id, str(path)))
+        store.execute("DELETE FROM turns WHERE session=?", (session_id,))
+        for index, turn in enumerate(turns):
+            store.execute(
+                "INSERT OR REPLACE INTO turns(id,session,time,prompt,reasoning,tool_calls,edited_files,result) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (f"{session_id}:{index}", session_id, turn["time"], turn["prompt"], turn["reasoning"], json.dumps(list(dict.fromkeys(turn["tools"]))), json.dumps(list(dict.fromkeys(turn["files"]))), turn["result"]),
+            )
+        count += 1
+    store.commit()
+    return count
+
+
+def collect_cursor(root: Path, store: EvidenceStore) -> int:
+    """Collect matching Cursor local session transcripts (~/.cursor/projects or ~/.cursor/chats)."""
+    cursor_root = Path.home() / ".cursor"
+    if not cursor_root.exists():
+        return 0
+    count = 0
+    resolved_root = root.resolve()
+    for sub in ("projects", "chats"):
+        base = cursor_root / sub
+        if not base.exists():
+            continue
+        for path in base.rglob("*.jsonl"):
+            if path.is_symlink():
+                continue
+            try:
+                if path.stat().st_size > 25_000_000:
+                    continue
+            except OSError:
+                continue
+            repo_match = False
+            turns: list[dict] = []
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                cwd = event.get("cwd") or event.get("workspace") or event.get("rootPath") or ""
+                if cwd:
+                    try:
+                        repo_match = Path(cwd).resolve().is_relative_to(resolved_root)
+                    except (OSError, RuntimeError):
+                        repo_match = False
+                if not repo_match:
+                    continue
+                role = event.get("role") or event.get("type")
+                text = str(event.get("text") or event.get("content") or "").strip()
+                if role == "user" and text:
+                    turns.append({"time": event.get("timestamp", ""), "prompt": redact_secret(text), "reasoning": "", "tools": [], "files": [], "result": ""})
+                elif role == "assistant" and turns and text:
+                    turns[-1]["result"] = redact_secret(text)
+            if not repo_match or not turns:
+                continue
+            session_id = f"cursor:{path.stem}"
+            store.execute("INSERT OR REPLACE INTO sessions(id,agent,path,repo_match,tier) VALUES (?, 'Cursor', ?, 1, 'A')", (session_id, str(path)))
+            store.execute("DELETE FROM turns WHERE session=?", (session_id,))
+            for index, turn in enumerate(turns):
+                store.execute(
+                    "INSERT OR REPLACE INTO turns(id,session,time,prompt,reasoning,tool_calls,edited_files,result) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (f"{session_id}:{index}", session_id, turn["time"], turn["prompt"], turn["reasoning"], json.dumps(turn["tools"]), json.dumps(turn["files"]), turn["result"]),
+                )
+            count += 1
+    store.commit()
+    return count

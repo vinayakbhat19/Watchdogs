@@ -4,10 +4,33 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "watchdog-local"
-version = "3.0.0"
-description = "Local-first evidence engine for AI-built repositories"
+version = "3.1.0"
+description = "Local-first evidence engine and interactive architecture explorer for AI-built repositories"
+readme = "README.md"
 license = "MIT"
+authors = [{ name = "Vinayak Bhat" }]
 requires-python = ">=3.11"
+keywords = [
+  "codebase",
+  "architecture",
+  "visualization",
+  "static-analysis",
+  "ai-agents",
+  "llm",
+  "developer-tools",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = [
   "fastapi>=0.115",
   "typer>=0.15",
@@ -16,6 +39,12 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["httpx>=0.28", "pytest>=8.3"]
+
+[project.urls]
+Homepage = "https://github.com/vinayakbhat19/Watchdogs"
+Repository = "https://github.com/vinayakbhat19/Watchdogs"
+Documentation = "https://github.com/vinayakbhat19/Watchdogs#readme"
+Issues = "https://github.com/vinayakbhat19/Watchdogs/issues"
 
 [project.scripts]
 wd = "watchdog_local.cli:app"
