@@ -12,6 +12,8 @@ and confidently explain the project you built.
 
 Don't just ship AI-generated code. Understand it. Own it.
 
+**Session history:** Codex today; Cursor, Claude Code and Antigravity session adapters are not yet supported. Git and static source analysis work independently of your coding agent.
+
 [![GitHub stars](https://img.shields.io/github/stars/vinayakbhat19/Watchdogs?style=flat-square&logo=github)](https://github.com/vinayakbhat19/Watchdogs/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2d7758?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
@@ -39,7 +41,28 @@ The architecture explorer works without an LLM. Model-powered features are optio
 
 ## Get started
 
-Install [Python 3.11 or newer](https://www.python.org/downloads/) and Git. Clone the project into a folder separate from the repository you want to analyze.
+Install [Python 3.11 or newer](https://www.python.org/downloads/) and Git.
+
+### Quick start (from GitHub)
+
+If you already use [uv](https://docs.astral.sh/uv/), you can try the repository directly without cloning it yourself:
+
+```bash
+uvx --from git+https://github.com/vinayakbhat19/Watchdogs.git wd watch /absolute/path/to/your/project
+```
+
+Alternatively, install the CLI in an isolated environment with [pipx](https://pipx.pypa.io/):
+
+```bash
+pipx install git+https://github.com/vinayakbhat19/Watchdogs.git
+wd watch /absolute/path/to/your/project
+```
+
+These commands install from GitHub rather than PyPI. Fresh local verification of these shortcuts is still pending.
+
+### Manual installation
+
+Clone the project into a folder separate from the repository you want to analyze.
 
 ```bash
 git clone https://github.com/vinayakbhat19/Watchdogs.git
@@ -71,6 +94,12 @@ GitHub Actions tests pass on macOS, Linux and Windows with Python 3.11 and 3.12.
 </details>
 
 > This is a v3.0.0 release candidate. PyPI publishing has not been completed. Install from this repository or a maintainer-provided wheel.
+
+## Try the read-only demo
+
+A static-only export of the actual bundled interface is now generated from the public Watchdogs repository. It contains source-derived architecture evidence, not invented runtime traces. AI, source previews, private history and live project switching are unavailable in the demo.
+
+See the [public demo and browser smoke workflow](https://github.com/vinayakbhat19/Watchdogs/actions/workflows/public-demo.yml) for the build and downloadable demo artifact once CI completes. Extract the artifact and serve it locally with `python -m http.server 8000` from its directory. A hosted GitHub Pages link will be added after deployment is verified.
 
 ## Showcases
 
