@@ -25,9 +25,9 @@ Don't just ship AI-generated code. Understand it. Own it.
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
 
-<img src="docs/assets/readme/live-canvas.gif" alt="Animated recording of actual Watchdogs Canvas component dragging and connection highlighting" width="1000">
+<img src="docs/assets/readme/promptshield-canvas.gif" alt="Actual Watchdogs Canvas analyzing PromptShield, showing component dragging and connection highlighting" width="1000">
 
-<sub>Actual Canvas recording: hover over a component, drag it while the connection follows, and reset the layout. Captured against the public Watchdogs repository in Chromium; no LLM required.</sub>
+<sub>Actual Canvas recording of the public <a href="https://github.com/vinayakbhat19/promptshield">PromptShield</a> repository: 7 components, 9 resolved connections. Hover, drag and reset the layout; captured in Chromium without an LLM.</sub>
 
 [Live demo](https://vinayakbhat19.github.io/Watchdogs/) · [Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
 
@@ -129,11 +129,11 @@ See the [public demo and browser smoke workflow](https://github.com/vinayakbhat1
 
 ## Showcases
 
-The Canvas animation and component architecture screenshot are actual captures. The remaining features are described below without presenting mockups as product screenshots.
+The Canvas animation and component architecture screenshot are actual captures from the public [PromptShield repository](https://github.com/vinayakbhat19/promptshield/tree/1690b515c697dedc13c265587db5f985f1004329). [Capture workflow](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49284125951). The remaining features are described below without presenting mockups as product screenshots.
 
 ### Understand the architecture before opening every file
 
-<img src="docs/assets/readme/live-architecture.png" alt="Actual Watchdogs component architecture view on its own repository" width="850">
+<img src="docs/assets/readme/promptshield-architecture.png" alt="Actual Watchdogs component architecture view of PromptShield" width="850">
 
 Find the main components, follow source relationships, highlight connections and rearrange the Canvas. Open a module to inspect its source evidence.
 
