@@ -25,9 +25,9 @@ Don't just ship AI-generated code. Understand it. Own it.
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-275e47?style=for-the-badge" height="38"></a>
 <a href="https://github.com/vinayakbhat19/Watchdogs/issues"><img alt="Share feedback" src="https://img.shields.io/badge/Share%20feedback-3f4850?style=for-the-badge&logo=github&logoColor=white" height="38"></a>
 
-<img src="docs/assets/readme/live-canvas.png" alt="Actual Watchdogs Canvas running against its own repository" width="1000">
+<img src="docs/assets/readme/live-canvas.gif" alt="Animated recording of actual Watchdogs Canvas component dragging and connection highlighting" width="1000">
 
-<sub>Actual Watchdogs Canvas captured in Chromium on Ubuntu on 14 December 2026, scanning the public Watchdogs repository without an LLM.</sub>
+<sub>Actual Canvas recording: hover over a component, drag it while the connection follows, and reset the layout. Captured against the public Watchdogs repository in Chromium; no LLM required.</sub>
 
 [Live demo](https://vinayakbhat19.github.io/Watchdogs/) · [Get started](#get-started) · [Showcases](#showcases) · [How it works](#how-it-works) · [What you can analyze](#what-you-can-analyze) · [FAQ](#faq) · [Documentation](#documentation)
 
@@ -60,7 +60,7 @@ Or run it without a persistent installation using [uv](https://docs.astral.sh/uv
 uvx --from watchdog-local==3.1.0 wd watch /absolute/path/to/your/project
 ```
 
-The release workflow verified fresh installation of the built wheel and successful PyPI publication. Independent pipx/uvx checks against PyPI remain pending.
+The release workflow verified fresh wheel installation and PyPI publication. The [published pipx and uvx installation checks](https://github.com/vinayakbhat19/Watchdogs/actions/runs/49282645285) passed on Ubuntu, Python 3.12.
 
 <details>
 <summary>Alternative installation from GitHub or source</summary>
@@ -129,7 +129,7 @@ See the [public demo and browser smoke workflow](https://github.com/vinayakbhat1
 
 ## Showcases
 
-The Canvas and component architecture screenshots below come from a real browser smoke test. The sequence and interview illustrations explain their intended workflows.
+The Canvas animation and component architecture screenshot are actual captures. The remaining features are described below without presenting mockups as product screenshots.
 
 ### Understand the architecture before opening every file
 
@@ -139,13 +139,9 @@ Find the main components, follow source relationships, highlight connections and
 
 ### Follow an execution path
 
-<img src="docs/assets/readme/sequence.svg" alt="Illustrative sequence diagram showing calls between browser, service and store" width="850">
-
 Explore the selected project's workflow and statically resolved calls. Switch between the architecture and sequence views or inspect the relevant files. Mermaid source can be copied for further editing.
 
 ### Explain your project in a technical interview
-
-<img src="docs/assets/readme/interview.svg" alt="Illustration of an interview question, a candidate answer and assessment with a practice link" width="850">
 
 Connect a model and practice project-specific technical questions. Watchdogs evaluates how relevant your answer is instead of giving away the solution. Open a practice question in Codebase Chat when you need a full explanation.
 
